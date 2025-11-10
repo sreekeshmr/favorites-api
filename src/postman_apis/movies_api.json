@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "Favorites API - Movies & TV Shows",
+    "description": "REST API for managing favorite movies and TV shows",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create Media Entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"The Matrix\",\n  \"type\": \"Movie\",\n  \"director\": \"Lana Wachowski\",\n  \"budget\": 63000000,\n  \"location\": \"USA\",\n  \"duration\": 136,\n  \"yearTime\": 1999\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/media",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "media"]
+        }
+      }
+    },
+    {
+      "name": "List All Media (with pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/media?page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "media"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Media by Title",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/media/search?q=matrix&page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "media", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "matrix"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Media by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/media/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "media", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update Media Entry",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"The Matrix Reloaded\",\n  \"type\": \"Movie\",\n  \"director\": \"Lana Wachowski\",\n  \"budget\": 150000000,\n  \"location\": \"USA\",\n  \"duration\": 138,\n  \"yearTime\": 2003\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/media/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "media", "1"]
+        }
+      }
+    },
+    {
+      "name": "Delete Media Entry",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/media/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "media", "1"]
+        }
+      }
+    }
+  ]
+}
